@@ -50,7 +50,7 @@ export function ProfileForm({ initial, onSave, onCancel }: ProfileFormProps) {
   };
 
   return (
-    <Card>
+    <Card className="p-5 sm:p-6">
       <form noValidate onSubmit={handleSubmit} className="space-y-4">
         <Input
           ref={nameRef}

@@ -14,7 +14,7 @@ export function Layout() {
 
       <Navbar />
 
-      <div className="flex max-w-7xl">
+      <div className="flex w-full">
         <Sidebar />
         <main id="main" tabIndex={-1} className="min-w-0 flex-1 p-4 outline-none md:p-6">
           <Outlet />

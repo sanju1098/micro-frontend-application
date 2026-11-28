@@ -26,7 +26,8 @@ export function OrderList() {
   return (
     <section aria-labelledby="orders-heading" className="space-y-6">
       <div>
-        <h1 id="orders-heading" className="text-2xl font-semibold">
+        <p className="text-brand-600 text-xs font-semibold tracking-widest uppercase">Account</p>
+        <h1 id="orders-heading" className="mt-1 text-3xl font-bold tracking-tight">
           Orders
         </h1>
         <p className="mt-1 text-sm text-slate-600">

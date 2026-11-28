@@ -25,8 +25,8 @@ export function Navbar() {
   const userActive = isActive(pathname, [ROUTES.user]);
 
   return (
-    <header className="sticky top-0 z-40 h-14 border-b border-slate-200 bg-white/90 backdrop-blur">
-      <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-2 px-4">
+    <header className="sticky top-0 z-40 h-14 border-b border-slate-200/80 bg-white/90 backdrop-blur-xl">
+      <div className="flex h-full w-full items-center justify-between gap-2 px-4">
         <Link
           to={ROUTES.home}
           aria-label={`${BRAND.name} home`}

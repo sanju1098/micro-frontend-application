@@ -56,7 +56,10 @@ export function CartPage() {
   return (
     <section aria-labelledby="cart-heading" className="space-y-6">
       <div>
-        <h1 id="cart-heading" className="text-2xl font-semibold">
+        <p className="text-brand-600 text-xs font-semibold tracking-widest uppercase">
+          Shopping bag
+        </p>
+        <h1 id="cart-heading" className="mt-1 text-3xl font-bold tracking-tight">
           Cart
         </h1>
         <p className="mt-1 text-sm text-slate-600">
@@ -65,7 +68,7 @@ export function CartPage() {
       </div>
 
       <div className="grid items-start gap-6 lg:grid-cols-[1fr_20rem]">
-        <Card className="py-0">
+        <Card className="overflow-hidden py-0">
           <ul className="divide-y divide-slate-200">
             {items.map((item) => (
               <CartItemRow key={item.productId} item={item} />

@@ -65,12 +65,12 @@ export function ProductDetail() {
         ← Back to products
       </Link>
 
-      <div className="grid gap-8 md:grid-cols-2">
-        <div className="aspect-square overflow-hidden rounded-xl bg-white ring-1 ring-slate-200">
+      <div className="grid items-start gap-8 md:grid-cols-2">
+        <div className="aspect-square overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
           <img src={product.image} alt={product.title} className="size-full object-contain" />
         </div>
 
-        <div className="space-y-4">
+        <div className="space-y-5 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm md:p-6">
           <Badge className="capitalize">{product.category.replace(/-/g, ' ')}</Badge>
           <h1 className="text-2xl font-semibold">{product.title}</h1>
           {product.rating !== undefined && <Rating value={product.rating} />}

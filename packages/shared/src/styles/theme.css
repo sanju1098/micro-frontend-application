@@ -11,5 +11,20 @@
 @layer base {
   body {
     @apply bg-slate-50 font-sans text-slate-900 antialiased;
+    min-width: 320px;
+  }
+
+  ::selection {
+    @apply bg-brand-100 text-brand-700;
+  }
+
+  button,
+  a,
+  input {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  img {
+    @apply select-none;
   }
 }

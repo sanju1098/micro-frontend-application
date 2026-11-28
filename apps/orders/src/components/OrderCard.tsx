@@ -9,7 +9,7 @@ export function OrderCard({ order }: { order: Order }) {
   const hidden = order.items.length - MAX_THUMBS;
 
   return (
-    <Card className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <Card className="hover:border-brand-200 flex flex-col gap-4 transition-all hover:shadow-md sm:flex-row sm:items-center sm:justify-between">
       <div className="min-w-0 space-y-2">
         <div className="flex flex-wrap items-center gap-2">
           <h2 className="font-mono text-sm font-semibold">

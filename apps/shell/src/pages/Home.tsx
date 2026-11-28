@@ -17,7 +17,7 @@ function QuickLink({ to, title, detail }: { to: string; title: string; detail: s
   return (
     <Link
       to={to}
-      className={`hover:border-brand-600 block rounded-xl border border-slate-200 bg-white p-4 shadow-sm ${focusRing}`}
+      className={`group hover:border-brand-200 block rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition-all hover:-translate-y-1 hover:shadow-md ${focusRing}`}
     >
       <h3 className="font-semibold">{title}</h3>
       <p className="mt-1 text-sm text-slate-600">{detail}</p>
@@ -48,8 +48,12 @@ export function Home() {
 
   return (
     <div className="space-y-10">
-      <section className="bg-brand-50 rounded-2xl p-6 md:p-10">
-        <h1 className="text-3xl font-bold tracking-tight md:text-4xl">
+      <section className="border-brand-100 from-brand-50 relative overflow-hidden rounded-3xl border bg-gradient-to-br via-white to-sky-50 p-6 shadow-sm md:p-10">
+        <div
+          aria-hidden="true"
+          className="bg-brand-100/70 absolute -top-24 -right-20 size-64 rounded-full blur-3xl"
+        />
+        <h1 className="relative text-3xl font-bold tracking-tight md:text-4xl">
           {firstName ? `Welcome back, ${firstName}` : `Welcome to ${BRAND.name}`}{' '}
         </h1>
         <p className="mt-3 max-w-xl text-slate-600">

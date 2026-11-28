@@ -29,13 +29,13 @@ export function UserPage() {
   };
 
   return (
-    <section aria-labelledby="user-heading" className="max-w-2xl space-y-6">
+    <section aria-labelledby="user-heading" className="w-full space-y-6">
       <div>
         <h1
           id="user-heading"
           ref={headingRef}
           tabIndex={-1}
-          className="text-2xl font-semibold outline-none"
+          className="text-3xl font-bold tracking-tight outline-none"
         >
           Profile
         </h1>

@@ -13,11 +13,11 @@ export function ProfileView({ user, onEdit }: ProfileViewProps) {
   ];
 
   return (
-    <Card className="space-y-6">
-      <div className="flex items-center gap-4">
+    <Card className="space-y-6 p-5 sm:p-6">
+      <div className="flex items-center gap-4 border-b border-slate-100 pb-5">
         <div
           aria-hidden="true"
-          className="bg-brand-100 text-brand-700 flex size-14 shrink-0 items-center justify-center rounded-full text-lg font-semibold"
+          className="from-brand-100 text-brand-700 flex size-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br to-sky-100 text-lg font-bold"
         >
           {getInitials(user.name)}
         </div>

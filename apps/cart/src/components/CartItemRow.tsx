@@ -14,12 +14,12 @@ export function CartItemRow({ item }: { item: CartItem }) {
   const href = ROUTES.productDetail(item.productId);
 
   return (
-    <li className="flex gap-4 py-4">
+    <li className="flex gap-4 py-5">
       <Link
         to={href}
         tabIndex={-1}
         aria-hidden="true"
-        className="block size-20 shrink-0 overflow-hidden rounded-lg bg-slate-100 sm:size-24"
+        className="block size-20 shrink-0 overflow-hidden rounded-xl bg-slate-50 p-1 ring-1 ring-slate-200 sm:size-24"
       >
         <img src={item.image} alt="" loading="lazy" className="size-full object-contain" />
       </Link>
@@ -39,7 +39,7 @@ export function CartItemRow({ item }: { item: CartItem }) {
 
         <p className="text-sm text-slate-500">{formatCurrency(item.price)} each</p>
 
-        <div className="mt-auto flex items-center gap-3">
+        <div className="mt-auto flex flex-wrap items-center gap-3">
           <QuantityStepper
             value={item.quantity}
             onChange={(quantity) => updateQuantity(item.productId, quantity)}

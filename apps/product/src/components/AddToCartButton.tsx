@@ -23,7 +23,12 @@ export function AddToCartButton({ product, quantity = 1, size }: AddToCartButton
 
   return (
     <>
-      <Button size={size} onClick={handleClick} className="min-w-32">
+      <Button
+        size={size}
+        onClick={handleClick}
+        variant={added ? 'secondary' : 'primary'}
+        className="min-w-32"
+      >
         {added ? 'Added ✓' : 'Add to cart'}
       </Button>
       <span role="status" className="sr-only">

@@ -15,12 +15,15 @@ export function ProductList() {
 
   return (
     <section aria-labelledby="products-heading" className="space-y-6">
-      <div>
-        <h1 id="products-heading" className="text-2xl font-semibold">
-          Products
-        </h1>
+      <div className="flex items-end justify-between gap-4">
+        <div>
+          <p className="text-brand-600 text-xs font-semibold tracking-widest uppercase">Store</p>
+          <h1 id="products-heading" className="mt-1 text-3xl font-bold tracking-tight">
+            Products
+          </h1>
+        </div>
         {total > 0 && (
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="rounded-full bg-white px-3 py-1.5 text-sm text-slate-600 ring-1 ring-slate-200">
             Showing {items.length} of {total}
           </p>
         )}

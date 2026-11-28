@@ -26,13 +26,13 @@ export function Sidebar() {
                   title={label}
                   aria-current={active ? 'page' : undefined}
                   className={cn(
-                    'flex h-10 items-center gap-3 rounded-lg text-sm font-medium md:justify-start md:px-3',
-                    'focus-visible:outline-brand-600 fxocus-visible:outline-2 focus-visible:outline-offset-2',
+                    'flex h-11 items-center justify-center gap-3 rounded-xl text-sm font-medium transition-colors md:justify-start md:px-3',
+                    'focus-visible:outline-brand-600 focus-visible:outline-2 focus-visible:outline-offset-2',
                     active ? 'bg-brand-50 text-brand-700' : 'text-slate-700 hover:bg-slate-100',
                   )}
                 >
                   <Icon />
-                  <span className="">{label}</span>
+                  <span className="hidden md:inline">{label}</span>
                 </Link>
               </li>
             );

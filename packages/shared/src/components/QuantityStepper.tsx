@@ -9,7 +9,7 @@ export interface QuantityStepperProps {
 }
 
 const buttonClass =
-  'h-8 w-8 text-slate-700 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-brand-600';
+  'h-9 w-9 text-slate-700 transition-colors hover:bg-brand-50 hover:text-brand-700 disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-brand-600';
 
 export function QuantityStepper({
   value,
@@ -21,7 +21,7 @@ export function QuantityStepper({
   return (
     <div
       className={cn(
-        'inline-flex min-h-12 items-center overflow-hidden rounded-lg border border-slate-300 bg-white',
+        'inline-flex min-h-11 items-center overflow-hidden rounded-xl border border-slate-300 bg-white shadow-sm',
         className,
       )}
     >

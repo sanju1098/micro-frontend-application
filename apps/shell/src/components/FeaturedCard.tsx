@@ -6,10 +6,23 @@ export function FeaturedCard({ product }: { product: FeaturedProduct }) {
   const href = ROUTES.productDetail(product.id);
 
   return (
-    <Card padded={false} className="flex flex-1 flex-col overflow-hidden">
+    <Card
+      padded={false}
+      className="group hover:border-brand-200 flex flex-1 flex-col overflow-hidden transition-all duration-200 hover:-translate-y-1 hover:shadow-lg"
+    >
       {/* The title link below is the accessible one; this image link is a mouse-only shortcut. */}
-      <Link to={href} tabIndex={-1} aria-hidden="true" className="block aspect-square bg-slate-100">
-        <img src={product.image} alt="" loading="lazy" className="size-full object-contain" />
+      <Link
+        to={href}
+        tabIndex={-1}
+        aria-hidden="true"
+        className="block aspect-square overflow-hidden bg-slate-50"
+      >
+        <img
+          src={product.image}
+          alt=""
+          loading="lazy"
+          className="size-full object-contain p-4 transition-transform duration-300 group-hover:scale-105"
+        />
       </Link>
 
       <div className="flex flex-1 flex-col gap-2 p-4">

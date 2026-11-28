@@ -32,7 +32,7 @@ export function Modal({ open, onClose, title, children, footer, className }: Mod
         if (e.target === ref.current) onClose();
       }}
       className={cn(
-        'm-auto w-full max-w-md rounded-xl p-0 shadow-xl backdrop:bg-slate-900/50',
+        'm-auto w-[calc(100%-2rem)] max-w-md rounded-2xl border border-white/20 p-0 shadow-2xl backdrop:bg-slate-900/50',
         className,
       )}
     >

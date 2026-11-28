@@ -11,12 +11,12 @@ export function OrderSummary({ count, total, onCheckout }: OrderSummaryProps) {
     <Card className="space-y-4 lg:sticky lg:top-20">
       <h2 className="text-lg font-semibold">Order summary</h2>
 
-      <dl className="space-y-2 text-sm">
+      <dl className="space-y-3 text-sm">
         <div className="flex justify-between">
           <dt className="text-slate-600">Items</dt>
           <dd>{count}</dd>
         </div>
-        <div className="flex justify-between border-t border-slate-200 pt-2 text-base font-semibold">
+        <div className="flex justify-between border-t border-slate-200 pt-3 text-lg font-semibold">
           <dt>Total</dt>
           <dd>{formatCurrency(total)}</dd>
         </div>

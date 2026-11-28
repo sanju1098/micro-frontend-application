@@ -52,7 +52,7 @@ export function OrderDetail() {
           role="status"
           className="rounded-lg bg-green-50 p-4 text-sm text-green-800 ring-1 ring-green-200"
         >
-          Thank you! Your order has been placed.
+          <strong>Thank you!</strong> Your order has been placed successfully.
         </div>
       )}
 
@@ -67,7 +67,7 @@ export function OrderDetail() {
       </header>
 
       <div className="grid items-start gap-6 lg:grid-cols-[1fr_20rem]">
-        <Card className="py-0">
+        <Card className="overflow-hidden py-0">
           <ul className="divide-y divide-slate-200">
             {order.items.map((item) => (
               <li key={item.productId} className="flex gap-4 py-4">

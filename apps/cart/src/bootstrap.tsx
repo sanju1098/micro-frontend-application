@@ -11,7 +11,7 @@ if (!container) throw new Error('Root element #root not found');
 createRoot(container).render(
   <StrictMode>
     <BrowserRouter>
-      <main className="mx-auto max-w-7xl p-4 md:p-6">
+      <main className="w-full p-4 md:p-6">
         <Routes>
           <Route path={`${ROUTES.cart}/*`} element={<App />} />
           <Route path="*" element={<Navigate to={ROUTES.cart} replace />} />
