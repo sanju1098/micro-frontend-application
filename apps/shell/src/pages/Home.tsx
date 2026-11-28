@@ -48,7 +48,7 @@ export function Home() {
 
   return (
     <div className="space-y-10">
-      <section className="border-brand-100 from-brand-50 relative overflow-hidden rounded-3xl border bg-gradient-to-br via-white to-sky-50 p-6 shadow-sm md:p-10">
+      <section className="border-brand-100 from-brand-50 relative overflow-hidden rounded-3xl border bg-linear-to-br via-white to-sky-50 p-6 shadow-sm md:p-10">
         <div
           aria-hidden="true"
           className="bg-brand-100/70 absolute -top-24 -right-20 size-64 rounded-full blur-3xl"

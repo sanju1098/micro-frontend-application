@@ -17,7 +17,7 @@ export function ProfileView({ user, onEdit }: ProfileViewProps) {
       <div className="flex items-center gap-4 border-b border-slate-100 pb-5">
         <div
           aria-hidden="true"
-          className="from-brand-100 text-brand-700 flex size-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br to-sky-100 text-lg font-bold"
+          className="from-brand-100 text-brand-700 flex size-16 shrink-0 items-center justify-center rounded-2xl bg-linear-to-br to-sky-100 text-lg font-bold"
         >
           {getInitials(user.name)}
         </div>
