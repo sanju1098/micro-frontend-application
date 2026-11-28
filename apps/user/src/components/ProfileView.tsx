@@ -1,0 +1,42 @@
+import { Button, Card, getInitials, type User } from '@store/shared';
+
+export interface ProfileViewProps {
+  user: User;
+  onEdit: () => void;
+}
+
+export function ProfileView({ user, onEdit }: ProfileViewProps) {
+  const fields = [
+    { label: 'Email', value: user.email },
+    { label: 'Phone', value: user.phone },
+    { label: 'Address', value: user.address },
+  ];
+
+  return (
+    <Card className="space-y-6">
+      <div className="flex items-center gap-4">
+        <div
+          aria-hidden="true"
+          className="bg-brand-100 text-brand-700 flex size-14 shrink-0 items-center justify-center rounded-full text-lg font-semibold"
+        >
+          {getInitials(user.name)}
+        </div>
+        <h2 className="min-w-0 flex-1 truncate text-xl font-semibold">{user.name}</h2>
+        <Button variant="secondary" onClick={onEdit}>
+          Edit
+        </Button>
+      </div>
+
+      <dl className="divide-y divide-slate-200 text-sm">
+        {fields.map(({ label, value }) => (
+          <div key={label} className="flex flex-col gap-1 py-3 sm:flex-row sm:gap-4">
+            <dt className="w-24 shrink-0 text-slate-600">{label}</dt>
+            <dd className={value ? 'wrap-break-word' : 'text-slate-400'}>
+              {value || 'Not provided'}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </Card>
+  );
+}

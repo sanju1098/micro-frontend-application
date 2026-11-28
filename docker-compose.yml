@@ -1,0 +1,42 @@
+name: store-mfe
+
+# Production-style local run. Host ports match the dev ports, so the shell's baked-in
+# localhost URLs point at the right containers.
+services:
+  shell:
+    image: store-shell
+    build:
+      context: .
+      target: shell
+      args:
+        APP: shell
+        PRODUCT_URL: http://localhost:3001
+        CART_URL: http://localhost:3002
+        ORDERS_URL: http://localhost:3003
+        USER_URL: http://localhost:3004
+    ports:
+      - '3000:8080'
+
+  product:
+    image: store-product
+    build: { context: ., target: remote, args: { APP: product } }
+    ports:
+      - '3001:8080'
+
+  cart:
+    image: store-cart
+    build: { context: ., target: remote, args: { APP: cart } }
+    ports:
+      - '3002:8080'
+
+  orders:
+    image: store-orders
+    build: { context: ., target: remote, args: { APP: orders } }
+    ports:
+      - '3003:8080'
+
+  user:
+    image: store-user
+    build: { context: ., target: remote, args: { APP: user } }
+    ports:
+      - '3004:8080'

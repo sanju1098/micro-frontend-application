@@ -1,0 +1,8 @@
+@import 'tailwindcss';
+@import '@store/shared/theme.css';
+
+@source '../../../packages/shared/src';
+@source '../../product/src';
+@source '../../cart/src';
+@source '../../orders/src';
+@source '../../user/src';
