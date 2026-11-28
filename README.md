@@ -1,25 +1,40 @@
 # Store MFE
 
-A small online store built as a micro frontend (MFE) application. A **shell** hosts four independently
-built **remotes** (product, cart, orders, user) using Webpack 5 Module Federation. Shared types,
-components, and helpers live in one workspace package.
+An online store built as a micro frontend (MFE) application. A **shell** hosts four independently
+built and deployed **remotes** (product, cart, orders, user) using Webpack 5 Module Federation. Shared
+types, components, and helpers live in one workspace package.
 
-**Stack:** React, TypeScript, React Router, Tailwind CSS v4, Webpack 5 Module Federation, npm workspaces.
+**Stack:** React, TypeScript, React Router, Tailwind CSS v4, Webpack 5 Module Federation, npm workspaces,
+Docker (nginx), Vercel.
+
+## Live deployment
+
+| App       | URL                                          |
+| --------- | -------------------------------------------- |
+| **Shell** | https://store-web-mfe.vercel.app/            |
+| Product   | https://store-product-mfe.vercel.app/product |
+| Cart      | https://store-cart-mfe.vercel.app/cart       |
+| Orders    | https://store-orders-mfe.vercel.app/orders   |
+| User      | https://store-user-mfe.vercel.app/user       |
+
+Open the **shell** to use the app. The remote URLs are the same apps running on their own, which is
+useful for testing a single MFE in isolation. Cart, orders, and profile data is stored in each browser
+origin separately, so a remote opened on its own does not share data with the shell.
 
 ## Structure
 
-| Path              | What it is                                                    | Port |
-| ----------------- | ------------------------------------------------------------- | ---- |
-| `apps/shell`      | Host: layout, navbar, sidebar, routing, Home page             | 3000 |
-| `apps/product`    | Remote: product list and detail, add to cart                  | 3001 |
-| `apps/cart`       | Remote: cart, quantity controls, checkout                     | 3002 |
-| `apps/orders`     | Remote: order list and detail                                 | 3003 |
-| `apps/user`       | Remote: profile view and edit                                 | 3004 |
-| `packages/shared` | Contract, types, utilities, hooks, components, Tailwind theme | n/a  |
+| Path              | What it is                                                    | Dev port |
+| ----------------- | ------------------------------------------------------------- | -------- |
+| `apps/shell`      | Host: layout, navbar, sidebar, routing, Home page             | 3000     |
+| `apps/product`    | Remote: product list and detail, add to cart                  | 3001     |
+| `apps/cart`       | Remote: cart, quantity controls, checkout                     | 3002     |
+| `apps/orders`     | Remote: order list and detail                                 | 3003     |
+| `apps/user`       | Remote: profile view and edit                                 | 3004     |
+| `packages/shared` | Contract, types, utilities, hooks, components, Tailwind theme | n/a      |
 
 ## Quick start
 
-Requires **Node 20.11 or newer**.
+Requires **Node 22.18 or newer** (or 24.11+). Check with `node -v`.
 
 ```bash
 npm install
@@ -30,118 +45,89 @@ Open http://localhost:3000.
 
 ## Scripts
 
-| Command                        | What it does                                  |
-| ------------------------------ | --------------------------------------------- |
-| `npm run start:all`            | Shell and all four remotes                    |
-| `npm run start:product-orders` | Shell with only Product and Orders            |
-| `npm run start:shell`          | Shell only (remote pages show their fallback) |
-| `npm run start:remotes`        | The four remotes without the shell            |
-| `npm run start:<app>`          | One app: `product`, `cart`, `orders`, `user`  |
-| `npm run build:all`            | Production build of every app                 |
-| `npm run check`                | Typecheck and lint                            |
-| `npm run format`               | Format everything with Prettier               |
+| Command                        | What it does                                          |
+| ------------------------------ | ----------------------------------------------------- |
+| `npm run start:all`            | Shell and all four remotes                            |
+| `npm run start:product-orders` | Shell with only Product and Orders                    |
+| `npm run start:shell`          | Shell only (remote pages show their fallback)         |
+| `npm run start:remotes`        | The four remotes without the shell                    |
+| `npm run start:<app>`          | One app: `product`, `cart`, `orders`, `user`          |
+| `npm run build:all`            | Production build of every app                         |
+| `npm run check`                | Typecheck and lint                                    |
+| `npm run typecheck`            | Typecheck every workspace                             |
+| `npm run lint` / `lint:fix`    | Run ESLint, with or without auto-fix                  |
+| `npm run format`               | Format everything with Prettier                       |
+| `npm run docker:up`            | Build and run all five apps in containers (3000-3004) |
+| `npm run docker:build`         | Build the Docker images                               |
+| `npm run docker:down`          | Stop and remove the containers                        |
 
-If a script fails with `EADDRINUSE`, a previous dev server is still holding that port.
+If a script fails with `EADDRINUSE`, a previous dev server or container is still holding that port.
 
 ## Run modes
 
 - **Full app:** `start:all`. The shell loads each remote from `localhost:3001` to `3004` at runtime.
 - **Partial app:** start the shell plus any subset of remotes. Missing remotes show a fallback with a
   Reload button, and the rest of the app keeps working.
-- **Standalone remote:** `start:<app>`. Each remote runs on its own, but its `localStorage` is
-  separate from every other origin, so seed any data it needs (see the app's README).
+- **Standalone remote:** `start:<app>`. Each remote runs on its own. Its `localStorage` is separate from
+  every other origin, so seed any data it needs (see the app's README).
 
 ## Configuration
 
-The shell finds remotes through environment variables, defaulting to localhost. Set them at build time
-for deployed environments (no trailing slash):
+The shell finds remotes through environment variables, read **at build time**. Locally they default to
+`localhost`. On Vercel and in Docker they are required, and a missing or malformed value fails the build.
+Each value is an `https://` origin with no trailing slash and no path.
 
-| Variable      | Default                 |
-| ------------- | ----------------------- |
-| `PRODUCT_URL` | `http://localhost:3001` |
-| `CART_URL`    | `http://localhost:3002` |
-| `ORDERS_URL`  | `http://localhost:3003` |
-| `USER_URL`    | `http://localhost:3004` |
+| Variable      | Default                 | Production value                       |
+| ------------- | ----------------------- | -------------------------------------- |
+| `PRODUCT_URL` | `http://localhost:3001` | `https://store-product-mfe.vercel.app` |
+| `CART_URL`    | `http://localhost:3002` | `https://store-cart-mfe.vercel.app`    |
+| `ORDERS_URL`  | `http://localhost:3003` | `https://store-orders-mfe.vercel.app`  |
+| `USER_URL`    | `http://localhost:3004` | `https://store-user-mfe.vercel.app`    |
 
-## Documentation
+Changing one of these requires **rebuilding the shell**.
 
-- [Architecture](docs/architecture.md): how the pieces fit, the shared contract, and the event flow
-- [Adding a new MFE](docs/adding-an-mfe.md): step-by-step checklist
-- [Shared package](packages/shared/README.md): what is exported and the rules for changing it
-- App-specific setup notes: [shell](apps/shell/README.md), [product](apps/product/README.md),
-  [cart](apps/cart/README.md), [orders](apps/orders/README.md), [user](apps/user/README.md)
+The app name shown in the header comes from `BRAND.name` in `packages/shared/src/contract/brand.ts`.
+The browser tab title is set separately in `apps/shell/public/index.html`.
 
-## Conventions
+## Deployment (Vercel)
 
-- TypeScript `strict`, ESLint (with React Hooks and a11y rules), and Prettier. Husky runs them on
-  commit through lint-staged.
-- [Conventional Commits](https://www.conventionalcommits.org/), for example `feat(cart): add quantity controls`.
-- Organize by feature, not by file type. Components use PascalCase, hooks use `useX`.
-- No MFE imports from another MFE's source. Anything shared goes through `@store/shared`.
-- Interactive UI must be keyboard accessible and labelled for screen readers.
+Each app is its own Vercel project, deployed from this repo.
 
-## Known limitations
+**Settings for every project:**
 
-- **Browser-only storage.** Cart, orders, and profile live in `localStorage`. Don't enter real personal
-  data, and expect nothing to sync across devices.
-- **Other browser tabs don't sync.** Events stay inside one tab, so changes in tab A show in tab B
-  after a refresh.
-- **`remoteEntry.js` has no content hash**, by design. In production it must not be cached for long.
-- **Hot reload across the shell and remotes is unreliable.** Refresh manually after editing a remote.
-- **The mock API is third party.** Products come from [DummyJSON](https://dummyjson.com) and can change.
+| Setting                                                              | Value                                    |
+| -------------------------------------------------------------------- | ---------------------------------------- |
+| Root Directory                                                       | `apps/<name>`                            |
+| Framework Preset                                                     | Other (commands come from `vercel.json`) |
+| Include source files outside of the Root Directory in the Build Step | On                                       |
+| Node.js Version                                                      | 22.x                                     |
 
-## Deploying to Vercel
+Each app's `vercel.json` sets the install command (`cd ../.. && npm ci`, since the workspace is
+installed from the repo root), the build command, and the output directory.
 
-Each app is deployed as its own Vercel project from this repo. Deploy the four remotes first, then the shell, because the shell needs the remotes' URLs when it builds.
+**Order for a first deploy:** the four remotes first, then the shell.
 
-### Before you start
+**Shell project:** add `PRODUCT_URL`, `CART_URL`, `ORDERS_URL`, and `USER_URL` for the Production and
+Preview environments (values in the table above).
 
-1. Push the repo to GitHub, and make sure `package-lock.json` is committed.
-2. Make sure each app folder has its `vercel.json` (`apps/product`, `apps/cart`, `apps/orders`, `apps/user`, `apps/shell`).
-3. Create a Vercel account and connect it to your GitHub account.
+**What each `vercel.json` provides:**
 
-### Step 1: Deploy the four remotes
+- Remotes: CORS headers, `remoteEntry.js` served with revalidation (never long-term cached), and an SPA
+  fallback for paths without a dot, so refreshing a standalone URL like `/cart` works. A missing file
+  with an extension stays a real 404.
+- Shell: an SPA fallback so refreshing a deep link such as `/order/ORD-…` works.
 
-Repeat for each remote: `product`, `cart`, `orders`, `user`.
+**Rules:**
 
-1. In Vercel, click **Add New → Project** and import the repo.
-2. Set the **Project name** (for example `store-product`).
-3. Set **Root Directory** to `apps/<name>` (for example `apps/product`).
-4. Set **Framework Preset** to **Other**.
-5. Turn **on** "Include source files outside of the Root Directory in the Build Step".
-6. Set the **Node.js Version** to 20.x or newer.
-7. Click **Deploy**. No environment variables are needed.
-8. When the deploy finishes, open the project's **Domains** tab and copy the production domain (for example `https://store-product.vercel.app`).
-9. Check that the remote entry is served correctly:
-   ```bash
-   curl -I https://store-product.vercel.app/remoteEntry.js
-   ```
-   Expect `200`, a JavaScript content type, and `access-control-allow-origin: *`.
-
-Keep the four domains. You need them in the next step.
-
-### Step 2: Deploy the shell
-
-1. Click **Add New → Project** and import the same repo again.
-2. Set the **Project name** to `store-shell`.
-3. Set **Root Directory** to `apps/shell`.
-4. Use the same Framework, "Include source files…", and Node.js settings as the remotes.
-5. Add these environment variables for **Production** and **Preview**. Each must start with `https://` and have no trailing slash:
-   ```
-   PRODUCT_URL = https://store-product.vercel.app
-   CART_URL    = https://store-cart.vercel.app
-   ORDERS_URL  = https://store-orders.vercel.app
-   USER_URL    = https://store-user.vercel.app
-   ```
-6. Click **Deploy**. If a variable is missing, the build fails and names it.
-
-### Step 3: Check the deployment
-
-1. Open the shell's production URL.
-2. Click through Home, Products, Cart, Orders, and Profile. None should show an "unavailable" message.
-3. Add a product to the cart, check out, and confirm the order appears under Orders.
-4. Refresh on `/order/<id>`, `/product/5`, and `/user`. Each should load.
-5. Open the browser console and confirm there are no errors.
+- **Independent deploys.** Any remote can be redeployed without touching the shell. Roll back a single
+  project from its Vercel deployments list, and the shell picks it up on the next load.
+- **Backward-compatible contract.** Shell and remotes deploy independently, so old and new versions run
+  side by side during a rollout. Add fields to events and storage shapes. Don't rename or remove them.
+- **The shell must rebuild when a remote changes**, because it generates the only stylesheet (see
+  Styling). The shell lists the four remotes in its `devDependencies` (never imported) so Vercel's
+  skip-unaffected-builds logic rebuilds it when a remote changes.
+- **Preview deployments** of the shell use the production remotes unless you override the URL
+  variables for that branch.
 
 ## Docker
 
@@ -158,41 +144,68 @@ Build a single image:
 docker build --target remote --build-arg APP=product -t store-product .
 
 docker build --target shell --build-arg APP=shell \
-  --build-arg PRODUCT_URL=https://product.example.com \
-  --build-arg CART_URL=https://cart.example.com \
-  --build-arg ORDERS_URL=https://orders.example.com \
-  --build-arg USER_URL=https://user.example.com \
+  --build-arg PRODUCT_URL=https://store-product-mfe.vercel.app \
+  --build-arg CART_URL=https://store-cart-mfe.vercel.app \
+  --build-arg ORDERS_URL=https://store-orders-mfe.vercel.app \
+  --build-arg USER_URL=https://store-user-mfe.vercel.app \
   -t store-shell .
 ```
 
-- The shell's four URLs are build arguments (baked into the JS) and are required. Changing one means
-  rebuilding the shell image.
-- Containers listen on port 8080 and run as a non-root user.
+- The shell's four URLs are build arguments (baked into the JavaScript) and are required.
+- Containers listen on port 8080 and run as a non-root user. Compose maps them to ports 3000 to 3004.
 - Deploying to a different CPU architecture than your machine? Add `--platform linux/amd64` (or `arm64`).
-- Like Vercel, a remote's standalone deep links (for example `/product/5`) return 404. Standalone mode is
-  for local development.
+- A remote's own URL supports deep links and refresh. Paths without a dot fall back to `index.html`,
+  while a missing file with an extension stays a 404.
 
-### Deploying changes later
+## Styling
 
-- **Change in one remote:** push to Git. Only that project needs to deploy, and the shell loads the new version on the next page load. You don't redeploy the shell.
-- **Change in `packages/shared`:** redeploy every app that uses the changed code.
-- **Change to a remote's URL:** update the matching variable in the shell project, then **redeploy the shell**. The URLs are baked in at build time.
-- **Something went wrong:** open that project's deployments list and roll back to the previous deployment. The shell picks it up on the next load.
+Tailwind v4 is configured in CSS, and the colors and fonts live in `packages/shared/src/styles/theme.css`.
 
-### Rules to follow when deploying
+**The shell generates the only stylesheet in the browser.** Its `index.css` scans `packages/shared` and
+every app's `src`. Remotes import their own `index.css` in `bootstrap.tsx` (standalone mode only) and
+never in `App.tsx`. Separate partial Tailwind sheets per remote would be appended in navigation order,
+and a later sheet's plain utility would override an earlier sheet's responsive variant, so layouts
+would change after a refresh.
 
-- Keep `remoteEntry.js` revalidated, never cached for long. The `vercel.json` files already do this.
-- Keep contract changes backward compatible, because the shell and remotes deploy independently and old and new versions run side by side during a rollout. Add fields to events and storage shapes, and don't rename or remove them.
-- Don't expect a preview shell to show a remote's preview changes. It uses the production remotes unless you override the URL variables for that branch.
+## Documentation
 
-### If something fails
+- [Architecture](docs/architecture.md): how the pieces fit, the shared contract, and the event flow
+- [Adding a new MFE](docs/adding-an-mfe.md): step-by-step checklist
+- [Shared package](packages/shared/README.md): what is exported and the rules for changing it
+- [TODO](docs/TODO.md): planned improvements
 
-| Symptom                                                   | Fix                                                                                                    |
-| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| Build: `Cannot find module '@store/shared'`               | Turn on "Include source files outside of the Root Directory" and redeploy                              |
-| Build: `import.meta.dirname` is undefined                 | Set Node.js to 20.x or newer                                                                           |
-| Build: `PRODUCT_URL must be set…`                         | Add the missing variable for Production and Preview                                                    |
-| Build: missing `@tailwindcss/oxide-…` or `lightningcss-…` | Delete `node_modules` and `package-lock.json`, run `npm install`, and commit                           |
-| Shell shows "X is unavailable"                            | Open the Network tab. `404` means a wrong URL. `401` means Deployment Protection is on for that remote |
-| Changed a URL but nothing changed                         | Redeploy the shell                                                                                     |
-| Refresh on a shell deep link gives a 404                  | Check that `apps/shell/vercel.json` has the `rewrites` entry                                           |
+## Conventions
+
+- TypeScript `strict`, ESLint (with React Hooks and a11y rules), and Prettier. Husky runs them on
+  commit through lint-staged.
+- [Conventional Commits](https://www.conventionalcommits.org/), for example `feat(cart): add quantity controls`.
+- Babel (`@babel/core` and the presets) is installed once in the root `package.json`, pinned to v7.
+  Don't add it per app.
+- Organize by feature, not by file type. Components use PascalCase, hooks use `useX`.
+- No MFE imports from another MFE's source. Anything shared goes through `@store/shared`.
+- Shared storage is written only through the helpers in `@store/shared`, never directly.
+- Interactive UI must be keyboard accessible and labelled for screen readers.
+
+## Known limitations
+
+- **Browser-only storage.** Cart, orders, and profile live in `localStorage`. Don't enter real personal
+  data, and expect nothing to sync across devices.
+- **Other browser tabs don't sync.** Events stay inside one tab, so a change in tab A shows in tab B
+  after a refresh.
+- **New Tailwind classes in a remote** show up in the shell only after the shell is rebuilt.
+- **`remoteEntry.js` has no content hash**, by design, so it must be served with revalidation. Both the
+  Vercel and nginx configs already do this.
+- **Hot reload across the shell and remotes is unreliable.** Refresh manually after editing a remote.
+- **The mock API is third party.** Products come from [DummyJSON](https://dummyjson.com) and can change.
+
+## Troubleshooting
+
+| Symptom                                          | Fix                                                                                        |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| `EBADENGINE` warning on install                  | Upgrade Node to 22.18 or newer                                                             |
+| TypeScript generics fail to parse during a build | Mixed Babel versions. Keep one Babel 7 install at the root (`npm ls @babel/core`)          |
+| Shell shows "X is unavailable"                   | That remote isn't running or deployed, or its URL variable is wrong. Check the Network tab |
+| Changed a `*_URL` variable and nothing changed   | The URLs are baked in at build time. Rebuild or redeploy the shell                         |
+| Layout changes after a refresh                   | A remote is shipping its own CSS. Remotes must import `index.css` in `bootstrap.tsx` only  |
+| Refreshing a remote's own URL gives a 404        | Check that the remote's `vercel.json` (or `nginx.remote.conf`) has the SPA fallback rule   |
+| `EADDRINUSE` on start                            | Stop the old dev server or container using that port                                       |
