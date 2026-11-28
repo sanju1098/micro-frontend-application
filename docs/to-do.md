@@ -23,9 +23,7 @@ Events stay inside one tab, so a change in tab A shows in tab B only after a ref
 
 Replace the `localStorage` helpers with API calls.
 
-- The helpers in `cart.ts`, `orders.ts`, and `user.ts` are **synchronous today**, so going async also
-  touches the hooks that read initial state (`useState(getCart)`, `useState(getOrders)`, and so on).
-  The event-driven flow between MFEs can stay as it is.
+- The helpers in `cart.ts`, `orders.ts`, and `user.ts` are **synchronous today**, so going async also touches the hooks that read initial state (`useState(getCart)`, `useState(getOrders)`, and so on). The event-driven flow between MFEs can stay as it is.
 - Decide on auth, and add CORS for the five origins.
 - Add the API base URL as a build-time variable, like the remote URLs.
 
@@ -39,6 +37,5 @@ Replace the `localStorage` helpers with API calls.
 
 ## Noted while adding Docker
 
-- Add security headers (CSP, `X-Content-Type-Options`) to the nginx configs. `add_header` is not
-  inherited into `location` blocks that set their own, so do it with a shared `include`.
+- Add security headers (CSP, `X-Content-Type-Options`) to the nginx configs. `add_header` is not inherited into `location` blocks that set their own, so do it with a shared `include`.
 - A hot-reload dev setup inside Docker (webpack-dev-server host binding and file watching).
