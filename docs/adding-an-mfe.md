@@ -33,7 +33,7 @@ cp apps/user/src/{index.ts,index.css,declarations.d.ts,bootstrap.tsx,App.tsx} ap
 
 | File                 | Change                                                                  |
 | -------------------- | ----------------------------------------------------------------------- |
-| `webpack.config.mjs` | `name: 'wishlist'`, `port: 3005`, and the `PORTS.wishlist` comment      |
+| `webpack.config.mjs` | `name: 'wishlist'` and the dev-server `port: 3005`                      |
 | `public/index.html`  | Title: `Store: Wishlist (standalone)`                                   |
 | `src/bootstrap.tsx`  | Mount at `` `${ROUTES.wishlist}/*` `` and redirect to `ROUTES.wishlist` |
 | `src/App.tsx`        | Your relative routes. Keep `import './index.css'` in this file          |
@@ -79,14 +79,21 @@ Add `start:wishlist`, and include it in `start:all` and `start:remotes`:
 
 ```json
 "start:wishlist": "npm start -w apps/wishlist"
+```
+
+Include the script in `start:all` and `start:remotes`, and add `start:product-orders` only if the
+partial-development preset should include the new MFE.
 
 ## 6. Docker
 
 - Add `COPY apps/wishlist/package.json apps/wishlist/` to the `deps` stage of the `Dockerfile`, or
   `npm ci` will fail because the workspace's manifest is missing.
+- Copy the app source into the existing build stage; no Dockerfile app-specific source copy is needed
+  because `COPY apps apps` already includes it.
 - Add a `wishlist` service to `docker-compose.yml`: `target: remote`, `APP: wishlist`, ports `'3005:8080'`.
-- If you add a remote, add its URL build arg to the shell service, and to the Dockerfile's `ARG` list.
-```
+- Pass `WISHLIST_URL` to the shell image in `docker-compose.yml` and add `ARG WISHLIST_URL` to the
+  Dockerfile build stage.
+- Add `WISHLIST_URL` to Vercel shell environment settings and deploy the remote before the shell.
 
 ## 7. Checklist
 

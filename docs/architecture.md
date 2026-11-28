@@ -61,6 +61,7 @@ shell uses, so links behave identically in both modes.
 | `routes.ts`       | `ROUTES`: every path and path builder                      |
 | `events.ts`       | `EVENTS`: names of cross-MFE events                        |
 | `storage-keys.ts` | `STORAGE_KEYS`: `store:cart`, `store:orders`, `store:user` |
+| `brand.ts`        | `BRAND`: shared display name                               |
 
 ## Communication
 
@@ -109,9 +110,13 @@ requests.
 
 ## Data
 
-Products come from DummyJSON. Each MFE that calls it has one service file that maps the API response to
-the shared `Product` type: `apps/product/src/services/products.ts` and `apps/shell/src/services/featured.ts`.
-If the API changes, update those two files.
+Products come from DummyJSON. The product MFE fetches paginated catalogue items, while the shell fetches
+the Home page's top-rated products. Each caller maps the API response to the shared `Product` shape:
+`apps/product/src/services/products.ts` and `apps/shell/src/services/featured.ts`. Requests use
+`AbortController` and expose loading, error, retry, or load-more behavior in the UI.
+
+Cart, order, and profile data are demo-only browser state. They use `localStorage` and are scoped to the
+current origin, so standalone remotes do not share state with the shell or with other remotes.
 
 ## Decisions and trade-offs
 

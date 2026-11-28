@@ -12,7 +12,7 @@ Tailwind theme, imported from each app's CSS: `@import '@store/shared/theme.css'
 
 | Folder        | Exports                                                                                           |
 | ------------- | ------------------------------------------------------------------------------------------------- |
-| `contract/`   | `PORTS`, `ROUTES`, `EVENTS`, `STORAGE_KEYS`                                                       |
+| `contract/`   | `PORTS`, `ROUTES`, `EVENTS`, `STORAGE_KEYS`, `BRAND`                                              |
 | `types/`      | `Product`, `CartItem`, `Order`, `OrderStatus`, `User`, `EventPayloads`                            |
 | `utils/`      | `cn`, `storage`, `emit`/`on`, `formatCurrency`/`formatDate`, cart, order, and user helpers        |
 | `hooks/`      | `useEvent`                                                                                        |

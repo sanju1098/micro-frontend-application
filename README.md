@@ -68,6 +68,8 @@ for deployed environments (no trailing slash):
 - [Architecture](docs/architecture.md): how the pieces fit, the shared contract, and the event flow
 - [Adding a new MFE](docs/adding-an-mfe.md): step-by-step checklist
 - [Shared package](packages/shared/README.md): what is exported and the rules for changing it
+- App-specific setup notes: [shell](apps/shell/README.md), [product](apps/product/README.md),
+  [cart](apps/cart/README.md), [orders](apps/orders/README.md), [user](apps/user/README.md)
 
 ## Conventions
 
